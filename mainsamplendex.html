@@ -56,6 +56,36 @@ td.num,th.num{text-align:right}
 .note{max-width:220px;color:var(--muted);font-size:13px}
 .mini{padding:4px 9px;font-size:13px}
 .empty{padding:18px 4px;color:var(--muted)}
+#auth{--bg:#eef5fd;--surface:#fff;--ink:#0f2a43;--muted:#5b6f84;--line:#d6e3f1;--accent:#2272e5;--loss:#b3261e;color:var(--ink);color-scheme:light;display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at 12% 18%,#d7e9fc 0,transparent 42%),radial-gradient(circle at 90% 85%,#e3f0fd 0,transparent 40%),linear-gradient(135deg,#eaf3fe,#fff)}
+#auth[hidden]{display:none}#auth [hidden]{display:none!important}
+.ahero{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.ahero .brand{align-self:flex-start;background:#dbeafc;color:#1b5fc4;font-weight:700;font-size:12px;letter-spacing:.08em;padding:6px 12px;border-radius:20px}
+.ahero h2{font-size:38px;line-height:1.15;margin:0;font-weight:700;color:#0f2a43}.ahero h2 span{color:#2272e5}
+.ahero p{margin:0;color:var(--muted);max-width:430px;font-size:16px}
+.ahero ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ahero li{display:flex;align-items:center;gap:10px;color:#1d3a57}
+.ahero li::before{content:"\2713";display:inline-flex;width:22px;height:22px;border-radius:50%;background:#dbeafc;color:#1b5fc4;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.ahero .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:380px;box-shadow:0 10px 30px rgba(34,114,229,.12)}
+.ahero .chart small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.ahero svg{width:100%;display:block}
+.ahero .by{font-size:13px;color:var(--muted)}
+.formside{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card{width:100%;max-width:410px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 28px;box-shadow:0 18px 50px rgba(34,114,229,.15)}
+.card h1{font-size:26px;color:#0f2a43}
+.card input{padding:12px 14px;font-size:16px;background:#f5f9ff;border-color:var(--line);border-radius:10px}
+.card input:focus{background:#fff}.card input[type=checkbox]{padding:0;width:18px;height:18px}
+#auth button{min-height:44px}#auth button.link{min-height:0}
+#auth button.primary{background:#2272e5;border-color:#2272e5;color:#fff;border-radius:10px;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;margin:12px 0;gap:10px}.row .show{margin:0}
+button.link{border:0;background:none;padding:0;color:#2272e5;font-size:13px;text-decoration:underline}
+@media (max-width:820px){#auth{grid-template-columns:1fr;grid-template-rows:auto 1fr}.ahero{padding:26px 22px 8px;gap:10px}.ahero h2{font-size:26px}.ahero p{font-size:14px}.ahero ul,.ahero .chart,.ahero .by{display:none}.formside{align-items:flex-start;padding:16px 16px 32px}.card{padding:24px 20px;border-radius:16px}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 16px}.tab.sel{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.show{display:flex;align-items:center;gap:8px;margin:12px 0}.show input{width:auto}button.full{width:100%}.hint.err{color:var(--loss)}
+.userbar{display:flex;justify-content:flex-end;margin-bottom:12px}.profile{position:relative}
+.pbtn{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:30px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.pname{font-weight:600;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:20;display:grid;gap:6px}
+.pmenu[hidden]{display:none}.pemail{font-size:12px;color:var(--muted);padding:4px 6px;word-break:break-all}.pmenu button{text-align:left}
 .thumb{display:block;margin-top:6px;width:64px;height:44px;object-fit:cover;border-radius:5px;border:1px solid var(--line);cursor:pointer}
 #imgPrev{max-width:140px;max-height:90px;border-radius:6px;border:1px solid var(--line)}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;cursor:pointer}
@@ -66,7 +96,29 @@ td.num,th.num{text-align:right}
 </style>
 </head>
 <body>
-<main>
+<section id="auth" hidden>
+<div class="ahero">
+  <div class="brand">TRADING JOURNAL</div>
+  <h2>Know your numbers.<br><span>Trade with discipline.</span></h2>
+  <p>Log every trade, see your daily profit and loss, and keep your chart screenshots safe online.</p>
+  <ul><li>Daily and overall profit / loss</li><li>Chart screenshot with every trade</li><li>Professional PDF report in one click</li></ul>
+  <div class="chart"><small>Track your progress</small><svg viewBox="0 0 320 90" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2272e5" stop-opacity=".25"/><stop offset="1" stop-color="#2272e5" stop-opacity="0"/></linearGradient></defs><polygon points="0,78 30,70 55,74 85,52 115,58 145,36 180,44 215,22 250,30 290,10 290,90 0,90" fill="url(#lg)"/><polyline points="0,78 30,70 55,74 85,52 115,58 145,36 180,44 215,22 250,30 290,10" fill="none" stroke="#2272e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="by">Bhati Investment</div>
+</div>
+<div class="formside"><div class="card">
+<h1 id="aTitle">Welcome back</h1><p class="sub" id="aSub"></p>
+<div class="tabs" id="tabs"><button type="button" class="tab sel" id="tabLogin">Log in</button><button type="button" class="tab" id="tabSignup">Create account</button></div>
+<div id="nameWrap" style="margin-bottom:12px" hidden><label for="aName">Full name</label><input id="aName" autocomplete="name" placeholder="Your name" maxlength="40"></div>
+<div id="emailWrap"><label for="aEmail">Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div id="passWrap" style="margin-top:12px"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+<div id="confWrap" style="margin-top:12px" hidden><label for="aPass2">Confirm password</label><input id="aPass2" type="password" autocomplete="new-password"></div>
+<div class="row"><label class="show" id="showWrap"><input type="checkbox" id="aShow"> Show password</label><button type="button" class="link" id="forgotLink">Forgot password?</button></div>
+<button type="button" class="primary full" id="aGo">Log in</button>
+<button type="button" class="link" id="backLink" hidden style="margin-top:12px">&larr; Back to log in</button>
+<p class="hint" id="aMsg" role="status"></p>
+</div></div></section>
+<main id="app" hidden>
+  <div class="userbar"><div class="profile" id="profile"><button type="button" class="pbtn" id="pBtn" aria-haspopup="true"><span class="avatar" id="pAv">T</span><span class="pname" id="pName">Trader</span></button><div class="pmenu" id="pMenu" hidden><div class="pemail" id="pEmail"></div><button type="button" id="pEdit">Edit name</button><button type="button" id="logoutBtn">Log out</button></div></div></div>
   <div class="top">
     <div>
       <h1>Trading journal</h1>
@@ -136,17 +188,18 @@ td.num,th.num{text-align:right}
     <div class="empty" id="empty">No trades yet. Add your first trade above.</div>
   </section>
   <div id="ov" hidden><img id="ovImg" alt="Chart"></div>
-<p class="hint">Your trades are saved in this browser only. Use Backup now and then to keep a copy.</p>
+<p class="hint">Your trades and chart images are saved online in your account. Backup saves a copy of your trade data.</p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
-  var KEY='trading-journal-v1', trades=[], editId=null, img=null;
+  var userName='', userEmail='', trades=[], editId=null, img=null, imgs={}, imgChanged=false, sb=null, uid=null;
   var $=function(id){return document.getElementById(id)};
-  function load(){try{var r=localStorage.getItem(KEY);trades=r?JSON.parse(r):[];if(!Array.isArray(trades))trades=[]}catch(e){trades=[]}}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(trades))}catch(e){flash('Could not save in this browser. Use Backup.')}}
+  function load(){}
+  function save(){}
   function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   var nf=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
   function inr(v){return (v<0?'-':'')+'₹'+nf.format(Math.abs(v))}
@@ -203,7 +256,7 @@ td.num,th.num{text-align:right}
 
   function resetForm(){
     editId=null;
-    ['fSym','fQty','fEntry','fExit','fFee','fNote'].forEach(function(i){$(i).value=''});img=null;showImg();
+    ['fSym','fQty','fEntry','fExit','fFee','fNote'].forEach(function(i){$(i).value=''});img=null;imgChanged=false;showImg();
     $('fSide').value='Buy';$('fDate').value=$('viewDate').value||today();
     $('saveBtn').textContent='Save trade';$('cancelBtn').hidden=true;$('addH').textContent='Add a trade';preview();
   }
@@ -211,7 +264,7 @@ td.num,th.num{text-align:right}
   $('saveBtn').onclick=function(){
     var sym=$('fSym').value.trim(),qty=num('fQty'),entry=num('fEntry'),date=$('fDate').value;
     if(!date||!sym||!(qty>0)||entry===null){flash('Fill in date, symbol, quantity and entry price.');return}
-    var t={id:editId||Date.now(),date:date,sym:sym,side:$('fSide').value,qty:qty,entry:entry,exit:num('fExit'),fee:num('fFee')||0,note:$('fNote').value.trim()};if(img)idbPut(t.id,img);else idbDel(t.id);
+    var t={id:editId||Date.now(),date:date,sym:sym,side:$('fSide').value,qty:qty,entry:entry,exit:num('fExit'),fee:num('fFee')||0,note:$('fNote').value.trim()};cloudSave(t,img,imgChanged);
     if(editId){trades=trades.map(function(x){return x.id===editId?t:x})}else{trades.push(t)}
     save();$('viewDate').value=date;var was=editId;resetForm();render();flash(was?'Trade updated.':'Trade saved.');
   };
@@ -226,19 +279,19 @@ td.num,th.num{text-align:right}
     var ed=e.target.closest('[data-e]'),dl=e.target.closest('[data-x]');
     if(ed){
       var t=trades.filter(function(x){return x.id==ed.dataset.e})[0];if(!t)return;
-      editId=t.id;$('fDate').value=t.date;$('fSym').value=t.sym;$('fSide').value=t.side;$('fQty').value=t.qty;$('fEntry').value=t.entry;$('fExit').value=t.exit==null?'':t.exit;$('fFee').value=t.fee||'';$('fNote').value=t.note||'';img=okImg(imgs[t.id])?imgs[t.id]:null;showImg();
+      editId=t.id;$('fDate').value=t.date;$('fSym').value=t.sym;$('fSide').value=t.side;$('fQty').value=t.qty;$('fEntry').value=t.entry;$('fExit').value=t.exit==null?'':t.exit;$('fFee').value=t.fee||'';$('fNote').value=t.note||'';img=okImg(imgs[t.id])?imgs[t.id]:null;imgChanged=false;showImg();
       $('saveBtn').textContent='Update trade';$('cancelBtn').hidden=false;$('addH').textContent='Edit trade';preview();$('form').scrollIntoView({behavior:'smooth',block:'center'});
     }
     if(dl){
-      if(armed===dl){trades=trades.filter(function(x){return x.id!=dl.dataset.x});idbDel(Number(dl.dataset.x));save();armed=null;render()}
+      if(armed===dl){trades=trades.filter(function(x){return x.id!=dl.dataset.x});cloudDel(Number(dl.dataset.x));armed=null;render()}
       else{armed=dl;dl.textContent='Sure?';setTimeout(function(){if(armed===dl){armed=null;dl.textContent='Delete'}},3000)}
     }
   };
 
-  function okImg(s){return typeof s==='string'&&/^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(s)}
+  function okImg(s){return typeof s==='string'&&s.indexOf('"')<0&&(/^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(s)||s.indexOf('https://jzhiblkmpturdmdsuttm.supabase.co/storage/')===0)}
   function showImg(){var p=$('imgPrev');if(img){p.src=img;p.hidden=false;$('imgDel').hidden=false;$('imgBtn').textContent='Change image'}else{p.removeAttribute('src');p.hidden=true;$('imgDel').hidden=true;$('imgBtn').textContent='Upload image'}}
   $('imgBtn').onclick=function(){$('fImg').click()};
-  $('imgDel').onclick=function(){img=null;showImg()};
+  $('imgDel').onclick=function(){img=null;imgChanged=true;showImg()};
   $('ov').onclick=function(){$('ov').hidden=true};
   $('fImg').onchange=function(){
     var f=this.files[0];this.value='';if(!f)return;
@@ -249,18 +302,13 @@ td.num,th.num{text-align:right}
         var s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
         c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
         var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-        img=c.toDataURL('image/jpeg',0.72);showImg();
+        img=c.toDataURL('image/jpeg',0.72);imgChanged=true;showImg();
       };
       im.onerror=function(){flash('That file is not a valid image.')};
       im.src=r.result;
     };
     r.readAsDataURL(f);
   };
-  var DB=null,imgs={};
-  function openDb(cb){try{var r=indexedDB.open('trading-journal-img',1);r.onupgradeneeded=function(){r.result.createObjectStore('img')};r.onsuccess=function(){DB=r.result;cb()};r.onerror=function(){cb()}}catch(e){cb()}}
-  function idbAll(cb){if(!DB)return cb();try{var q=DB.transaction('img','readonly').objectStore('img').openCursor();q.onsuccess=function(){var c=q.result;if(c){imgs[c.key]=c.value;c.continue()}else cb()};q.onerror=function(){cb()}}catch(e){cb()}}
-  function idbPut(id,v){imgs[id]=v;if(!DB)return;try{DB.transaction('img','readwrite').objectStore('img').put(v,id)}catch(e){}}
-  function idbDel(id){delete imgs[id];if(!DB)return;try{DB.transaction('img','readwrite').objectStore('img').delete(id)}catch(e){}}
   function browserSave(name,data){
     var b=data instanceof Blob?data:new Blob([data]);
     var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;
@@ -295,6 +343,8 @@ td.num,th.num{text-align:right}
     doc.setFont('helvetica','normal');doc.setFontSize(11);
     doc.text(onlyDay?dlabel(vd):(list.length?dlabel(list[0].date)+'  to  '+dlabel(list[list.length-1].date):''),40,56);
     doc.text('Generated: '+dlabel(today()),W-40,56,{align:'right'});
+    var pn=/^[\x00-\xFF]*$/.test(userName)?userName:userEmail.split('@')[0];
+    doc.setFontSize(9);doc.text('Report for',W-40,22,{align:'right'});doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(pn,W-40,40,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(11);
     var items=[
       ['Net P&L',pdfSgn(net),net>0?GAIN:net<0?LOSS:INK],
       ['Total profit',pdfInr(gp),GAIN],
@@ -327,36 +377,8 @@ td.num,th.num{text-align:right}
     var body=list.map(function(t){var p=pnl(t);return [dlabel(t.date),t.sym,t.side,nf.format(t.qty),nf.format(t.entry),t.exit==null?'Open':nf.format(t.exit),t.fee?nf.format(t.fee):'-',p===null?'Open':pdfSgn(p),t.note||'']});
     doc.autoTable({startY:y+8,head:[['Date','Symbol','Side','Qty','Entry','Exit','Charges','P&L','Notes']],body:body,styles:{fontSize:9,overflow:'linebreak'},headStyles:{fillColor:ACC},columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'},8:{cellWidth:170}},didParseCell:colorCol(7),margin:{left:40,right:40,bottom:40}});
     var n=doc.getNumberOfPages();
-    for(var i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(MUTE[0],MUTE[1],MUTE[2]);doc.text('Trading Report',40,H-18);doc.text('Page '+i+' of '+n,W-40,H-18,{align:'right'})}
+    for(var i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(MUTE[0],MUTE[1],MUTE[2]);doc.setFont('helvetica','bold');doc.text('Bhati Investment',40,H-18);doc.setFont('helvetica','normal');doc.text('Page '+i+' of '+n,W-40,H-18,{align:'right'})}
     download('trading-report-'+(onlyDay?vd:today())+'.pdf',doc.output('blob'));
-  }
-  function makePdfOld(onlyDay){
-    var J=window.jspdf;
-    if(!J||!J.jsPDF){flash('PDF tool did not load. Reload the page and try again.');return}
-    var vd=$('viewDate').value||today();
-    var list=trades.filter(function(t){return !onlyDay||t.date===vd}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id});
-    if(!list.length){flash('No trades to put in the PDF.');return}
-    var doc=new J.jsPDF({unit:'pt',format:'a4',orientation:'landscape'});
-    var ps=list.map(pnl).filter(function(p){return p!==null});
-    var sum=ps.reduce(function(a,b){return a+b},0),wins=ps.filter(function(p){return p>0}).length;
-    doc.setFont('helvetica','bold');doc.setFontSize(20);doc.setTextColor(20,33,43);doc.text('Trading Journal',40,48);
-    doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(93,107,119);
-    doc.text(onlyDay?dlabel(vd):'All trades - created '+dlabel(today()),40,66);
-    doc.setFontSize(12);doc.setTextColor(20,33,43);
-    doc.text('Net P&L: '+pdfSgn(sum)+'     Closed trades: '+ps.length+'     Win rate: '+(ps.length?Math.round(wins/ps.length*100)+'%':'-'),40,90);
-    var y=116;
-    if(!onlyDay){
-      var by={};
-      list.forEach(function(t){var p=pnl(t),o=by[t.date]||(by[t.date]={n:0,w:0,l:0,s:0});if(p!==null){o.n++;o.s+=p;if(p>0)o.w++;else if(p<0)o.l++}});
-      var drows=Object.keys(by).sort().reverse().map(function(k){var o=by[k];return [dlabel(k),o.n,o.w,o.l,pdfSgn(o.s)]});
-      doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('Day-wise results',40,y);
-      doc.autoTable({startY:y+8,head:[['Day','Trades','Wins','Losses','Net P&L']],body:drows,styles:{fontSize:10},headStyles:{fillColor:[28,79,122]},columnStyles:{4:{halign:'right'}},didParseCell:colorCol(4)});
-      y=doc.lastAutoTable.finalY+28;
-    }
-    doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(20,33,43);doc.text('Trades',40,y);
-    var body=list.map(function(t){var p=pnl(t);return [dlabel(t.date),t.sym,t.side,nf.format(t.qty),nf.format(t.entry),t.exit==null?'Open':nf.format(t.exit),t.fee?nf.format(t.fee):'-',p===null?'Open':pdfSgn(p),t.note||'']});
-    doc.autoTable({startY:y+8,head:[['Date','Symbol','Side','Qty','Entry','Exit','Charges','P&L','Notes']],body:body,styles:{fontSize:9,overflow:'linebreak'},headStyles:{fillColor:[28,79,122]},columnStyles:{3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'},7:{halign:'right'},8:{cellWidth:170}},didParseCell:colorCol(7)});
-    download('trading-journal'+(onlyDay?'-'+vd:'')+'.pdf',doc.output('blob'));
   }
   $('pdfBtn').onclick=function(){makePdf(false)};
   $('pdfDayBtn').onclick=function(){makePdf(true)};
@@ -365,16 +387,156 @@ td.num,th.num{text-align:right}
     var rows=trades.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(t){var p=pnl(t);return [t.date,t.sym,t.side,t.qty,t.entry,t.exit==null?'':t.exit,t.fee||0,p===null?'':p,t.note||''].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')});
     download('trades.csv',[head.join(',')].concat(rows).join('\n'),'text/csv');
   };
-  $('backupBtn').onclick=function(){download('trading-journal-backup.json',JSON.stringify(trades.map(function(t){var c={};for(var k in t)c[k]=t[k];if(imgs[t.id])c.img=imgs[t.id];return c})),'application/json')};
+  $('backupBtn').onclick=function(){download('trading-journal-backup.json',JSON.stringify(trades),'application/json')};
   $('restoreBtn').onclick=function(){$('restoreFile').click()};
   $('restoreFile').onchange=function(){
     var f=this.files[0];if(!f)return;var r=new FileReader();
-    r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;d.forEach(function(t){if(okImg(t.img))idbPut(t.id,t.img);delete t.img});trades=d;save();render();flash('Backup restored.')}catch(e){flash('That file is not a valid backup.')}};
+    r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;importTrades(d)}catch(e){flash('That file is not a valid backup.')}};
     r.readAsText(f);this.value='';
   };
 
-  load();$('viewDate').value=today();resetForm();render();
-  openDb(function(){idbAll(function(){var m=false;trades.forEach(function(t){if(okImg(t.img)){idbPut(t.id,t.img);delete t.img;m=true}});if(m)save();render()})});
+  var SB_URL='https://jzhiblkmpturdmdsuttm.supabase.co',SB_KEY='sb_publishable_l9op95h3f-Hc9cGyDFFkCA_jhXdl8KH';
+  var mode='login',recovering=false;
+  function amsg(m,bad){var e=$('aMsg');e.textContent=m;e.className='hint'+(bad?' err':'')}
+  function setMode(m){
+    mode=m;
+    var T={login:['Welcome back','Log in to see your trades.','Log in'],signup:['Create your account','Start tracking your trades in minutes.','Create account'],forgot:['Reset your password','Enter your email and we will send you a reset link.','Send reset link'],reset:['Set a new password','Choose a new password for your account.','Update password']}[m];
+    $('aTitle').textContent=T[0];$('aSub').textContent=T[1];$('aGo').textContent=T[2];
+    $('tabs').hidden=!(m==='login'||m==='signup');
+    $('nameWrap').hidden=m!=='signup';$('emailWrap').hidden=m==='reset';$('passWrap').hidden=m==='forgot';
+    $('confWrap').hidden=!(m==='signup'||m==='reset');$('showWrap').hidden=m==='forgot';
+    $('forgotLink').hidden=m!=='login';$('backLink').hidden=m!=='forgot';
+    $('tabLogin').classList.toggle('sel',m==='login');$('tabSignup').classList.toggle('sel',m==='signup');
+    $('aPass').autocomplete=m==='login'?'current-password':'new-password';
+    amsg('');
+  }
+  function friendly(m){m=String(m||'');
+    if(/rate limit/i.test(m))return 'Too many attempts. Please wait a few minutes and try again.';
+    if(/invalid login/i.test(m))return 'Wrong email or password.';
+    if(/not confirmed/i.test(m))return 'Please confirm your email first, using the link we sent you.';
+    if(/already registered/i.test(m))return 'This email already has an account. Use Log in.';
+    if(/password should be/i.test(m))return 'Password must be at least 6 characters.';
+    if(/valid email|invalid email|unable to validate/i.test(m))return 'Please enter a valid email address.';
+    if(/different from the old/i.test(m))return 'New password must be different from the old one.';
+    return m||'Something went wrong. Try again.'}
+  function fail(prefix,e){
+    var m=(e&&e.message)||'error',hint='';
+    if(/schema cache|does not exist/i.test(m))hint='\n\nThe trades table is missing. Run setup.sql in the Supabase SQL Editor.';
+    else if(/row-level security|policy/i.test(m))hint='\n\nSecurity rules are missing. Run setup.sql again in the Supabase SQL Editor.';
+    else if(/bucket/i.test(m))hint='\n\nThe charts storage bucket is missing. Run setup.sql again.';
+    alert(prefix+': '+m+hint);
+  }
+  async function cloudSave(t,src,changed){
+    try{
+      var row={id:t.id,trade_date:t.date,sym:t.sym,side:t.side,qty:t.qty,entry_price:t.entry,exit_price:t.exit,fee:t.fee||0,note:t.note||''};
+      if(changed){
+        var p=uid+'/'+t.id+'.jpg';
+        if(src){var b=await (await fetch(src)).blob();var u=await sb.storage.from('charts').upload(p,b,{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;row.img_path=p;imgs[t.id]=src}
+        else{await sb.storage.from('charts').remove([p]);row.img_path=null;delete imgs[t.id]}
+      }
+      var r=await sb.from('trades').upsert(row);if(r.error)throw r.error;
+      render();
+    }catch(e){fail('Could not save online',e);loadOnline()}
+  }
+  async function cloudDel(id){
+    try{await sb.storage.from('charts').remove([uid+'/'+id+'.jpg']);var r=await sb.from('trades').delete().eq('id',id);if(r.error)throw r.error;delete imgs[id]}
+    catch(e){fail('Could not delete online',e);loadOnline()}
+  }
+  async function importTrades(d){
+    flash('Importing...');var n=0;
+    for(var i=0;i<d.length;i++){
+      var t=d[i];if(!t||!t.id||!t.date||!t.sym||!(t.qty>0))continue;
+      var o={id:t.id,date:t.date,sym:t.sym,side:t.side==='Sell'?'Sell':'Buy',qty:t.qty,entry:t.entry,exit:t.exit==null?null:t.exit,fee:t.fee||0,note:t.note||''};
+      var src=okImg(t.img)?t.img:null;
+      trades=trades.filter(function(x){return x.id!==o.id});trades.push(o);
+      await cloudSave(o,src,!!src);n++;
+    }
+    render();flash(n+' trades imported.');
+  }
+  async function loadOnline(){
+    var r=await sb.from('trades').select('*').order('trade_date',{ascending:false});
+    if(r.error){fail('Could not load trades',r.error);return}
+    trades=r.data.map(function(x){return {id:x.id,date:x.trade_date,sym:x.sym,side:x.side,qty:+x.qty,entry:+x.entry_price,exit:x.exit_price==null?null:+x.exit_price,fee:+x.fee||0,note:x.note||'',imgPath:x.img_path}});
+    imgs={};
+    var paths=trades.filter(function(t){return t.imgPath}).map(function(t){return t.imgPath});
+    if(paths.length){
+      var s=await sb.storage.from('charts').createSignedUrls(paths,3600),m={};
+      (s.data||[]).forEach(function(o){if(o.signedUrl)m[o.path]=o.signedUrl});
+      trades.forEach(function(t){if(t.imgPath&&m[t.imgPath])imgs[t.id]=m[t.imgPath]});
+    }
+    render();
+  }
+  function nameOf(u){
+    var n=((u.user_metadata&&u.user_metadata.full_name)||'').trim();
+    if(!n)n=(u.email||'').split('@')[0].replace(/[._\-+0-9]+/g,' ').trim().replace(/\b\w/g,function(c){return c.toUpperCase()});
+    return n||'Trader';
+  }
+  function renderProfile(){$('pName').textContent=userName;$('pAv').textContent=userName.charAt(0).toUpperCase();$('pEmail').textContent=userEmail}
+  function showApp(s){uid=s.user.id;userName=nameOf(s.user);userEmail=s.user.email||'';renderProfile();$('pMenu').hidden=true;$('auth').hidden=true;$('app').hidden=false;resetForm();loadOnline()}
+  function showLogin(){uid=null;userName='';userEmail='';$('aName').value='';trades=[];imgs={};$('aPass').value='';$('aPass2').value='';setMode('login');$('app').hidden=true;$('auth').hidden=false}
+  async function go(){
+    if(!sb){amsg('Login system is not loaded. Reload the page.',true);return}
+    var e=$('aEmail').value.trim(),p=$('aPass').value;
+    if(mode==='forgot'){
+      if(!e){amsg('Enter your email.',true);return}
+      $('aGo').disabled=true;amsg('Please wait...');
+      var f=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+      $('aGo').disabled=false;
+      if(f.error)amsg(friendly(f.error.message),true);else amsg('If this email has an account, a reset link has been sent. Check your inbox and spam folder.');
+      return;
+    }
+    if(mode==='reset'){
+      if(p.length<6){amsg('Password must be at least 6 characters.',true);return}
+      if(p!==$('aPass2').value){amsg('Both passwords must match.',true);return}
+      $('aGo').disabled=true;amsg('Please wait...');
+      var u=await sb.auth.updateUser({password:p});$('aGo').disabled=false;
+      if(u.error){amsg(friendly(u.error.message),true);return}
+      recovering=false;try{history.replaceState(null,'',location.pathname)}catch(x){}
+      var g=await sb.auth.getSession();
+      if(g.data&&g.data.session)showApp(g.data.session);else setMode('login');
+      return;
+    }
+    if(!e||!p){amsg('Enter your email and password.',true);return}
+    if(mode==='signup'){
+      if(!$('aName').value.trim()){amsg('Enter your name.',true);return}
+      if(p.length<6){amsg('Password must be at least 6 characters.',true);return}
+      if(p!==$('aPass2').value){amsg('Both passwords must match.',true);return}
+    }
+    $('aGo').disabled=true;amsg('Please wait...');
+    var r=mode==='login'?await sb.auth.signInWithPassword({email:e,password:p}):await sb.auth.signUp({email:e,password:p,options:{data:{full_name:$('aName').value.trim()}}});
+    $('aGo').disabled=false;
+    if(r.error){amsg(friendly(r.error.message),true);return}
+    if(mode==='signup'&&!r.data.session){setMode('login');amsg('Account created. Check your email and click the confirmation link, then log in.')}
+    else amsg('');
+  }
+  $('aGo').onclick=go;
+  $('tabLogin').onclick=function(){setMode('login')};
+  $('forgotLink').onclick=function(){setMode('forgot')};
+  $('backLink').onclick=function(){setMode('login')};
+  $('tabSignup').onclick=function(){setMode('signup')};
+  $('aShow').onchange=function(){var t=this.checked?'text':'password';$('aPass').type=t;$('aPass2').type=t};
+  $('auth').onkeydown=function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox')go()};
+  $('logoutBtn').onclick=function(){sb.auth.signOut()};
+  $('pBtn').onclick=function(e){e.stopPropagation();$('pMenu').hidden=!$('pMenu').hidden};
+  document.addEventListener('click',function(e){if(!e.target.closest('#profile'))$('pMenu').hidden=true});
+  $('pEdit').onclick=async function(){
+    $('pMenu').hidden=true;
+    var n=prompt('Your name',userName);if(n===null)return;
+    n=n.trim().slice(0,40);if(!n)return;
+    var r=await sb.auth.updateUser({data:{full_name:n}});
+    if(r.error){alert('Could not save name: '+r.error.message);return}
+    userName=n;renderProfile();
+  };
+  $('viewDate').value=today();resetForm();render();
+  if(!window.supabase){$('auth').hidden=false;amsg('Could not load the login system. Check internet and reload.')}
+  else{
+    sb=window.supabase.createClient(SB_URL,SB_KEY);
+    sb.auth.onAuthStateChange(function(ev,s){setTimeout(function(){
+      if(ev==='PASSWORD_RECOVERY'){recovering=true;showLogin();$('auth').hidden=false;setMode('reset');return}
+      if(recovering)return;
+      if(s&&s.user){if(uid!==s.user.id)showApp(s)}else showLogin();
+    },0)});
+  }
 })();
 </script>
 </body>
