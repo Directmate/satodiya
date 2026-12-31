@@ -1,0 +1,19 @@
+name: Supabase keep alive
+
+on:
+  schedule:
+    - cron: "17 3 */2 * *"   # roughly every 2 days
+  workflow_dispatch:          # manual "Run workflow" button
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query the trades table
+        env:
+          SB_URL: https://jzhiblkmpturdmdsuttm.supabase.co
+          SB_KEY: sb_publishable_l9op95h3f-Hc9cGyDFFkCA_jhXdl8KH   # public key, already in index.html
+        run: |
+          curl -sS --fail-with-body "$SB_URL/rest/v1/trades?select=id&limit=1" -H "apikey: $SB_KEY"
